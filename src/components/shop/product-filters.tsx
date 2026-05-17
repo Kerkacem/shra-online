@@ -45,11 +45,11 @@ export function ProductFilters() {
       </div>
       <div className="space-y-2">
         <Label>التصنيف</Label>
-        <Select defaultValue={searchParams.get('category') ?? ''}
-          onValueChange={(value) => { const params = new URLSearchParams(searchParams.toString()); value ? params.set('category', value) : params.delete('category'); router.push(`/shop?${params.toString()}`) }}>
+        <Select value={searchParams.get('category') ?? 'all'}
+          onValueChange={(value) => { const params = new URLSearchParams(searchParams.toString()); value === 'all' ? params.delete('category') : params.set('category', value); router.push(`/shop?${params.toString()}`) }}>
           <SelectTrigger><SelectValue placeholder="جميع التصنيفات" /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="">جميع التصنيفات</SelectItem>
+            <SelectItem value="all">جميع التصنيفات</SelectItem>
             {categories.map((cat) => <SelectItem key={cat.id} value={cat.id}>{cat.nameAr}</SelectItem>)}
           </SelectContent>
         </Select>
